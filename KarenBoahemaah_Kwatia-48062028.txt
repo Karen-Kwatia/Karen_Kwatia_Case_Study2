@@ -1,0 +1,343 @@
+CASE STUDY
+CREATING DATABASE AND TABLES 
+MariaDB [(none)]> create database OFFICE;
+Query OK, 1 row affected (0.001 sec)
+
+MariaDB [(none)]> use OFFICE;
+Database changed
+
+CREATING THE TABLES 
+--DEPARTMENT TABLE 
+create table Department(deptNo int primary key, deptName varchar (60) not null, mgrEmpNo int unique );
+Query OK, 0 rows affected (0.013 sec)
+
+--PROJECT TABLE
+ create table Project(projNo int primary key ,projName varchar (100) not null, deptNo int , foreign key (deptNo) references Department(deptNo));
+
+--EMPLOYMENT TABLE
+create table Employee(empNo int primary key, fName varchar (30) not null, lName varchar (30), address varchar(30) , DOB date , sex ENUM('M' ,'F') ,position ENUM('Manager','Team Leader','Analyst','Software Developer'), deptNo int , foreign key (deptNo) references Department(deptNo));
+
+--ALTERING DEPARTMENT TABLE
+alter table Department ADD CONSTRAINT fk_mgrEmpNo FOREIGN KEY (mgrEmpNo) REFERENCES Employee(empNo);
+Query OK, 0 rows affected (0.020 sec)
+
+--WORKS ON TABLE
+ create table WorksOn(empNo int ,projNo int, dateWorked date, hoursWorked int CHECK(hoursWorked BETWEEN 0 and 40), primary key (empNo,projNo,dateWorked), foreign key (empNo) references Employee (empNo) , foreign key (projNo) references Project(projNo));
+
+
+INSERTING SAMPLE VALUES
+--INTO DEPARTEMENT, first setting the mgrEmpNo to null for now
+
+MariaDB [OFFICE]> INSERT INTO Department VALUES (1, 'Theoretical Physics',   NULL);
+Query OK, 1 row affected (0.002 sec)
+
+MariaDB [OFFICE]> INSERT INTO Department VALUES (2, 'Experimental Physics',  NULL);
+Query OK, 1 row affected (0.000 sec)
+
+MariaDB [OFFICE]> INSERT INTO Department VALUES (3, 'Astrophysics',          NULL);
+Query OK, 1 row affected (0.000 sec)
+
+MariaDB [OFFICE]> INSERT INTO Department VALUES (4, 'Engineering',           NULL);
+Query OK, 1 row affected (0.000 sec)
+
+MariaDB [OFFICE]> INSERT INTO Department VALUES (5, 'Neurobiology',          NULL);
+Query OK, 1 row affected (0.000 sec)
+
+MariaDB [OFFICE]> INSERT INTO Department VALUES (6, 'Geology',               NULL);
+Query OK, 1 row affected (0.000 sec)
+
+MariaDB [OFFICE]> INSERT INTO Department VALUES (7, 'Computer Science',      NULL);
+Query OK, 1 row affected (0.000 sec)
+
+MariaDB [OFFICE]> INSERT INTO Department VALUES (8, 'Aerospace Engineering', NULL);
+Query OK, 1 row affected (0.000 sec)
+
+MariaDB [OFFICE]> INSERT INTO Department VALUES (9, 'Chemistry',             NULL);
+Query OK, 1 row affected (0.000 sec)
+
+MariaDB [OFFICE]> INSERT INTO Department VALUES (10,'Mathematics',           NULL);
+Query OK, 1 row affected (0.000 sec)
+
+
+--INTO EMPLOYEES TABLE 
+MariaDB [OFFICE]> --inserting into employees
+MariaDB [OFFICE]> INSERT INTO Employee (empNo, fName, lName, address, DOB, sex, position, deptNo)
+    -> VALUES (101, 'Sheldon',    'Cooper',       '2311 N. Los Robles Ave', '1980-02-26', 'M', 'Manager',           1);
+Query OK, 1 row affected (0.005 sec)
+
+MariaDB [OFFICE]> INSERT INTO Employee (empNo, fName, lName, address, DOB, sex, position, deptNo)
+    -> VALUES (102, 'Leonard',    'Hofstadter',   '2311 N. Los Robles Ave', '1980-06-07', 'M', 'Team Leader',       2);
+Query OK, 1 row affected (0.001 sec)
+
+MariaDB [OFFICE]> INSERT INTO Employee (empNo, fName, lName, address, DOB, sex, position, deptNo)
+    -> VALUES (103, 'Howard',     'Wolowitz',     '1425 Maple Drive',       '1981-03-01', 'M', 'Software Developer',4);
+Query OK, 1 row affected (0.001 sec)
+
+MariaDB [OFFICE]> INSERT INTO Employee (empNo, fName, lName, address, DOB, sex, position, deptNo)
+    -> VALUES (104, 'Raj',        'Koothrappali', '100 Cosmic Way',         '1981-10-06', 'M', 'Analyst',           3);
+Query OK, 1 row affected (0.001 sec)
+
+MariaDB [OFFICE]> INSERT INTO Employee (empNo, fName, lName, address, DOB, sex, position, deptNo)
+    -> VALUES (105, 'Amy',        'Farrah-Fowler','20 Brain St',            '1979-12-17', 'F', 'Manager',           5);
+Query OK, 1 row affected (0.000 sec)
+
+MariaDB [OFFICE]> INSERT INTO Employee (empNo, fName, lName, address, DOB, sex, position, deptNo)
+    -> VALUES (106, 'Bernadette', 'Rostenkowski', '1425 Maple Drive',       '1984-01-01', 'F', 'Team Leader',       9);
+Query OK, 1 row affected (0.001 sec)
+
+MariaDB [OFFICE]> INSERT INTO Employee (empNo, fName, lName, address, DOB, sex, position, deptNo)
+    -> VALUES (107, 'Stuart',     'Bloom',        '15 Comic Book Lane',     '1978-05-15', 'M', 'Analyst',           7);
+Query OK, 1 row affected (0.000 sec)
+
+MariaDB [OFFICE]> INSERT INTO Employee (empNo, fName, lName, address, DOB, sex, position, deptNo)
+    -> VALUES (108, 'Leslie',     'Winkle',       '300 Physics Blvd',       '1980-09-12', 'F', 'Manager',           2);
+Query OK, 1 row affected (0.000 sec)
+
+MariaDB [OFFICE]> INSERT INTO Employee (empNo, fName, lName, address, DOB, sex, position, deptNo)
+    -> VALUES (109, 'Barry',      'Kripke',       '88 Plasma Road',         '1979-07-22', 'M', 'Analyst',           6);
+Query OK, 1 row affected (0.000 sec)
+
+MariaDB [OFFICE]> INSERT INTO Employee (empNo, fName, lName, address, DOB, sex, position, deptNo)
+    -> VALUES (110, 'Penny',      'Hofstadter',   '2311 N. Los Robles Ave', '1985-11-30', 'F', 'Software Developer',7);
+Query OK, 1 row affected (0.000 sec)
+
+
+--UPDATING TO FIX THE MGREMPNO IN THE DEPARTMENT TABLE
+MariaDB [OFFICE]> --updating to add mgrEmpNo in department table
+MariaDB [OFFICE]> UPDATE Department SET mgrEmpNo = 101 WHERE deptNo = 1;
+Query OK, 1 row affected (0.003 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+MariaDB [OFFICE]> UPDATE Department SET mgrEmpNo = 102 WHERE deptNo = 2;
+Query OK, 1 row affected (0.001 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+MariaDB [OFFICE]> UPDATE Department SET mgrEmpNo = 103 WHERE deptNo = 4;
+Query OK, 1 row affected (0.001 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+MariaDB [OFFICE]> UPDATE Department SET mgrEmpNo = 104 WHERE deptNo = 3;
+Query OK, 1 row affected (0.000 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+MariaDB [OFFICE]> UPDATE Department SET mgrEmpNo = 105 WHERE deptNo = 5;
+Query OK, 1 row affected (0.000 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+MariaDB [OFFICE]> UPDATE Department SET mgrEmpNo = 106 WHERE deptNo = 9;
+Query OK, 1 row affected (0.000 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+MariaDB [OFFICE]> UPDATE Department SET mgrEmpNo = 107 WHERE deptNo = 7;
+Query OK, 1 row affected (0.001 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+MariaDB [OFFICE]> UPDATE Department SET mgrEmpNo = 108 WHERE deptNo = 8;
+Query OK, 1 row affected (0.000 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+MariaDB [OFFICE]> UPDATE Department SET mgrEmpNo = 109 WHERE deptNo = 6;
+Query OK, 1 row affected (0.000 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+MariaDB [OFFICE]> UPDATE Department SET mgrEmpNo = 110 WHERE deptNo = 10;
+Query OK, 1 row affected (0.000 sec)
+
+--INSERTING INTO THE PROJECT TABLE 
+MariaDB [OFFICE]> INSERT INTO Project VALUES (1,  'String Theory Research',       1);
+Query OK, 1 row affected (0.003 sec)
+
+MariaDB [OFFICE]> INSERT INTO Project VALUES (2,  'Mars Rover Navigation System', 4);
+Query OK, 1 row affected (0.001 sec)
+
+MariaDB [OFFICE]> INSERT INTO Project VALUES (3,  'Dark Matter Detection',        3);
+Query OK, 1 row affected (0.000 sec)
+
+MariaDB [OFFICE]> INSERT INTO Project VALUES (4,  'Neuron Synaptic Mapping',      5);
+Query OK, 1 row affected (0.000 sec)
+
+MariaDB [OFFICE]> INSERT INTO Project VALUES (5,  'Nitrogen Isotope Analysis',    9);
+Query OK, 1 row affected (0.000 sec)
+
+MariaDB [OFFICE]> INSERT INTO Project VALUES (6,  'Comic Catalog Database',       7);
+Query OK, 1 row affected (0.000 sec)
+
+MariaDB [OFFICE]> INSERT INTO Project VALUES (7,  'Plasma Physics Experiment',    1);
+Query OK, 1 row affected (0.000 sec)
+
+MariaDB [OFFICE]> INSERT INTO Project VALUES (8,  'Space Station AI System',      4);
+Query OK, 1 row affected (0.000 sec)
+
+MariaDB [OFFICE]> INSERT INTO Project VALUES (9,  'Geology Survey of Pasadena',   6);
+Query OK, 1 row affected (0.001 sec)
+
+MariaDB [OFFICE]> INSERT INTO Project VALUES (10, 'Quantum Computing Prototype',  2);
+Query OK, 1 row affected (0.001 sec)
+
+--Inserting values into works on table 
+MariaDB [OFFICE]> INSERT INTO WorksOn VALUES (101, 1,  '2024-01-10', 40);
+Query OK, 1 row affected (0.002 sec)
+
+MariaDB [OFFICE]> INSERT INTO WorksOn VALUES (102, 10, '2024-01-11', 35);
+Query OK, 1 row affected (0.001 sec)
+
+MariaDB [OFFICE]> INSERT INTO WorksOn VALUES (103, 2,  '2024-01-12', 38);
+Query OK, 1 row affected (0.000 sec)
+
+MariaDB [OFFICE]> INSERT INTO WorksOn VALUES (104, 3,  '2024-01-13', 30);
+Query OK, 1 row affected (0.001 sec)
+
+MariaDB [OFFICE]> INSERT INTO WorksOn VALUES (105, 4,  '2024-01-14', 25);
+Query OK, 1 row affected (0.000 sec)
+
+MariaDB [OFFICE]> INSERT INTO WorksOn VALUES (106, 5,  '2024-01-15', 20);
+Query OK, 1 row affected (0.000 sec)
+
+MariaDB [OFFICE]> INSERT INTO WorksOn VALUES (107, 6,  '2024-01-16', 15);
+Query OK, 1 row affected (0.000 sec)
+
+MariaDB [OFFICE]> INSERT INTO WorksOn VALUES (108, 7,  '2024-01-17', 40);
+Query OK, 1 row affected (0.000 sec)
+
+MariaDB [OFFICE]> INSERT INTO WorksOn VALUES (109, 7,  '2024-01-18', 32);
+Query OK, 1 row affected (0.000 sec)
+
+MariaDB [OFFICE]> INSERT INTO WorksOn VALUES (110, 8,  '2024-01-19', 28);
+Query OK, 1 row affected (0.001 sec)
+
+
+--CREATING VIEWS 
+
+MariaDB [OFFICE]> Create View PROJECTS_MANAGED_BY_FEMALE_MANAGERS AS select Project.projNo,Project.projName ,Project.deptNo from Project join Department on Department.deptNo = Project.deptNo join Employee on Employee.empNo = Department.mgrEmpNo  where Employee.sex='F' order by Project.projNo;
+Query OK, 0 rows affected (0.005 sec)
+
+MariaDB [OFFICE]> Select * from PROJECTS_MANAGED_BY_FEMALE_MANAGERS;
++--------+---------------------------+--------+
+| projNo | projName                  | deptNo |
++--------+---------------------------+--------+
+|      4 | Neuron Synaptic Mapping   |      5 |
+|      5 | Nitrogen Isotope Analysis |      9 |
++--------+---------------------------+--------+
+2 rows in set (0.002 sec)
+
+
+--CREATING SECOND VIEW
+MariaDB [OFFICE]>  Create View EMPLOYEE_HOURS_WORKED_ON_PROJECTS AS select Employee.empNo,Employee.fName,Employee.lName,Project.projName,WorksOn.hoursWorked from Employee join WorksOn on WorksOn.empNo=Employee.empNo join Project on Project.projNo = WorksOn.projNo;
+Query OK, 0 rows affected (0.005 sec)
+
+MariaDB [OFFICE]>  select * from EMPLOYEE_HOURS_WORKED_ON_PROJECTS;
++-------+------------+---------------+------------------------------+-------------+
+| empNo | fName      | lName         | projName                     | hoursWorked |
++-------+------------+---------------+------------------------------+-------------+
+|   101 | Sheldon    | Cooper        | String Theory Research       |          40 |
+|   102 | Leonard    | Hofstadter    | Quantum Computing Prototype  |          35 |
+|   103 | Howard     | Wolowitz      | Mars Rover Navigation System |          38 |
+|   104 | Raj        | Koothrappali  | Dark Matter Detection        |          30 |
+|   105 | Amy        | Farrah-Fowler | Neuron Synaptic Mapping      |          25 |
+|   106 | Bernadette | Rostenkowski  | Nitrogen Isotope Analysis    |          20 |
+|   107 | Stuart     | Bloom         | Comic Catalog Database       |          15 |
+|   108 | Leslie     | Winkle        | Plasma Physics Experiment    |          40 |
+|   109 | Barry      | Kripke        | Plasma Physics Experiment    |          32 |
+|   110 | Penny      | Hofstadter    | Space Station AI System      |          28 |
++-------+------------+---------------+------------------------------+-------------+
+
+
+--CREATING THIRD VIEW 
+MariaDB [OFFICE]> CREATE VIEW EmpProject(empNo, projNo, totalHours)
+    -> AS SELECT w.empNo, w.projNo, SUM(hoursWorked)
+    -> FROM Employee e, Project p, WorksOn w
+    -> WHERE e.empNo = w.empNo AND p.projNo = w.projNo
+    -> GROUP BY w.empNo, w.projNo;
+
+ght syntax to use near '& from EmpProject' at line 1
+MariaDB [OFFICE]>  select * from EmpProject;
++-------+--------+------------+
+| empNo | projNo | totalHours |
++-------+--------+------------+
+|   101 |      1 |         40 |
+|   102 |     10 |         35 |
+|   103 |      2 |         38 |
+|   104 |      3 |         30 |
+|   105 |      4 |         25 |
+|   106 |      5 |         20 |
+|   107 |      6 |         15 |
+|   108 |      7 |         40 |
+|   109 |      7 |         32 |
+|   110 |      8 |         28 |
++-------+--------+------------+
+10 rows in set (0.002 sec)
+
+MariaDB [OFFICE]> SELECT projNo FROM EmpProject WHERE projNo = 1;
++--------+
+| projNo |
++--------+
+|      1 |
++--------+
+1 row in set (0.001 sec)
+
+MariaDB [OFFICE]> SELECT COUNT(projNo) FROM EmpProject WHERE empNo = 101;
++---------------+
+| COUNT(projNo) |
++---------------+
+|             1 |
++---------------+
+1 row in set (0.001 sec)
+
+MariaDB [OFFICE]> SELECT empNo, totalHours FROM EmpProject GROUP BY empNo;
++-------+------------+
+| empNo | totalHours |
++-------+------------+
+|   101 |         40 |
+|   102 |         35 |
+|   103 |         38 |
+|   104 |         30 |
+|   105 |         25 |
+|   106 |         20 |
+|   107 |         15 |
+|   108 |         40 |
+|   109 |         32 |
+|   110 |         28 |
++-------+------------+
+10 rows in set (0.001 sec)
+
+--USING THE COMMANDS GIVEN 
+
+MariaDB [OFFICE]> select projNo from EmpProject where projNo ='SCCS';
+Empty set, 1 warning (0.004 sec)
+
+
+MariaDB [OFFICE]> select count(projNo) from EmpProject where empNo ='E1';
++---------------+
+| count(projNo) |
++---------------+
+|             0 |
++---------------+
+1 row in set (0.002 sec)
+
+
+MariaDB [OFFICE]> select empNo,totalHours from EmpProject GROUP BY empNo;
++-------+------------+
+| empNo | totalHours |
++-------+------------+
+|   101 |         40 |
+|   102 |         35 |
+|   103 |         38 |
+|   104 |         30 |
+|   105 |         25 |
+|   106 |         20 |
+|   107 |         15 |
+|   108 |         40 |
+|   109 |         32 |
+|   110 |         28 |
++-------+------------+
+10 rows in set (0.002 sec)
+
+--GENERAL QUESTION
+
+A regular view is a virtual table that is created from queries and does not store data physically. A materialized view, however, stores data or the results obtained from queries physically in the database for fast retrieval. A regular view is slow for complex queries, but the materialized view is faster. 
+To maintain this database, I will create triggers that would be placed on the Part table that automatically update when an insert, update, or delete happens on the Part table.
+When a new partCost>1000 is inserted, it should be added to the view directly.
+When a cheap part cost is inserted, the view does not change.
+
+
+
